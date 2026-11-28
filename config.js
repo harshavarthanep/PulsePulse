@@ -75,6 +75,7 @@ window.PULSE_CONFIG = {
        demo  / demo1234      (basic)   · premium password for this account: premium1234
        admin / h24admin2026  (premium) */
   ACCOUNTS: [
+     {"u":"demo1","b":{"s":"wcjZnKKbJJLsUYGi+8cFnA==","i":"18gNsRmI7tkOFPFg","n":210000,"d":"IuL5Tq78hjuKkp0mRTo9wgc1y2as81+WFvAhbeGj5bPnzhj+ooucr0yEZEJxZ+K6VyPJWv0p/IlVNGYGJo1GHwNIzCSgi/t/jnkRZDoh5pOUwR+guwk1Bo8yF50IEEnLQIA4Za80BO4wqyOVZJU/Jb4/hASp/iwZl455FaHSXPZcGdyiyeNjHb7Xj6+DWzToZZQsAfxGGEMxzVD75+FsYggZwqrOXxFC5Kg="}},
     {"u":"demo","b":{"s":"vzZLD0Nn9/O/Nrseq7YpHg==","i":"AwcORfT3dTpmZVKz","n":210000,"d":"ISficAw/6z5Dp/dNjvfZwCnSYWajY1v8ZNhmLieiLp6MlpOiWbhfAyf5MPoTnEfZRPsz9auusnUxaB1mZTFRt9Eve0uMEnF4OkiDyBwJACvRlDuhhKHH+7wUtqwrPIMZPJlxbu7ovWLqeXEo3DdT/A=="},"p":{"s":"TPyzddG0ADRPiEkwAh97yA==","i":"a/RtUOXGYUU3hdCt","n":210000,"d":"tGugqfKsQx9F649qD5nA11zdTfDWJR7rgdVPWAKWa9pe2MpTffBV6wPq+YMriy7AYMbqpf41AHUgI7lE/GQmsWR/CuvcbElkHGeILQDR3buY2T1pBryKUA85nHM9UNOoiMk8W3kwEtFLkAR72pGtG3YJ"}},
     {"u":"admin","p":{"s":"YJyVsTin2RE3xV+tbnhh5A==","i":"00V3aMgBTy1ny7VB","n":210000,"d":"5favhMTM5p5wqK0Y4NVAsk1cArTz98RcVMkxinpbKQDMDYjgwh3zM7xlXRSxlMHzcEbstE5jFSnGaJUH4ztDZGAWfag6TldjUfQoxL0Psftt3M0PR/EMl1mLeXh9H8aZwt5YV1b8YjKJJQ6jfA=="}},
   ],
