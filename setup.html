@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse Pulse · Owner setup</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';</script>
+<style>
+  body { overflow: auto } .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 80px }
+  .top { display: flex; gap: 14px; align-items: center; margin-bottom: 8px } .top img { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) }
+  h1 { font-size: 28px } .lead { color: var(--muted); margin: 4px 0 26px } .card { padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); margin: 0 0 16px }
+  .card h2 { font-size: 18px; margin: 0 0 4px; display: flex; gap: 8px; align-items: center } .card > p { color: var(--muted); margin: 0 0 16px; font-size: 14.5px }
+  .src { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; align-items: end; padding: 12px; border-radius: 14px; background: var(--surface-2); margin: 0 0 8px }
+  .src .fld { margin: 0 } .src .more { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+  .res { margin-top: 6px; font-size: 13px; grid-column: 1/-1 } .res.ok { color: var(--good) } .res.bad { color: var(--bad) }
+  pre { white-space: pre-wrap; word-break: break-all; background: var(--surface-2); padding: 14px; border-radius: 14px; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; max-height: 260px; overflow: auto; margin: 10px 0 }
+  .row { display: flex; gap: 8px; flex-wrap: wrap } .warn { padding: 12px 14px; border-radius: 14px; background: rgba(242,165,22,.12); color: var(--text); font-size: 14px; margin: 0 0 16px }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } @media (max-width: 640px) { .grid2, .src, .src .more { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="assets/brand/h24-logo.png" alt=""><div><h1>Owner setup</h1></div></div>
+  <p class="lead">Create logins for each client. Everything here happens inside your browser — nothing is sent anywhere. Keep this page for yourself; you don't need to upload it to a client's repo.</p>
+
+  <section class="card">
+    <h2>1 · Create an account</h2>
+    <p>The account is locked with its password. Paste the result into <b>ACCOUNTS</b> in <code>config.js</code>.</p>
+    <div class="grid2">
+      <label class="fld"><span>Username (what they type)</span><input class="inp" id="u" autocapitalize="none" placeholder="acme"></label>
+      <label class="fld"><span>Name shown in the app</span><input class="inp" id="n" placeholder="Acme Pvt Ltd"></label>
+      <label class="fld"><span>Basic password</span><input class="inp" id="pb" type="text" placeholder="Leave empty for a premium-only login"></label>
+      <label class="fld"><span>Premium password (logging in with it unlocks everything)</span><input class="inp" id="pp" type="text" placeholder="Optional"></label>
+    </div>
+    <div class="fld"><span>Google Sheets for this account</span></div>
+    <div id="srcs"></div>
+    <div class="row"><button class="btn ghost sm" id="addSrc">+ Add another sheet</button><button class="btn ghost sm" id="demoSrc">+ Add demo data</button></div>
+    <p class="m-err" id="accErr" hidden></p>
+    <div class="row" style="margin-top:16px"><button class="btn primary" id="make">Create account</button></div>
+    <div id="accOut" hidden><pre id="accPre"></pre><div class="row"><button class="btn ghost sm" data-copy="accPre">Copy</button></div></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Premium password (optional)</h2>
+    <p>One password that unlocks premium for any account. Paste the result over <b>PREMIUM_UNLOCK</b> in <code>config.js</code>.</p>
+    <label class="fld"><span>Premium password</span><input class="inp" id="up" type="text" placeholder="At least 8 characters"></label>
+    <button class="btn primary" id="makeUp">Create premium password</button>
+    <div id="upOut" hidden><pre id="upPre"></pre><button class="btn ghost sm" data-copy="upPre">Copy</button></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Open an existing account</h2>
+    <p>Forgot which sheet an account uses? Paste one account line from config.js and its password.</p>
+    <label class="fld"><span>Account line</span><textarea class="inp" id="oa" rows="3" placeholder='{"u":"acme","b":{...}}'></textarea></label>
+    <label class="fld"><span>Its password (basic or premium)</span><input class="inp" id="op" type="text"></label>
+    <button class="btn ghost" id="open">Open</button>
+    <pre id="oOut" hidden></pre>
+  </section>
+
+  <section class="card">
+    <h2>Which link should I use?</h2>
+    <p><b>Best for private data — Apps Script link.</b> The sheet stays private; only someone with the token can read it. Follow <code>apps-script/Code.gs</code>, deploy it, and paste the <code>…/exec</code> link plus the token here.</p>
+    <p><b>Quickest — normal sheet link.</b> In Google Sheets: Share → General access → <i>Anyone with the link · Viewer</i>. Paste the address-bar link. Near-live updates.</p>
+    <p><b>Also works — Publish to web.</b> File → Share → Publish to web → choose the tab → CSV. Google refreshes published data about every 5 minutes.</p>
+  </section>
+</div>
+<script src="js/vault.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), esc = PP.esc;
+  const srcs = $('#srcs'); let n = 0;
+  function addSrc(demo) {
+    const i = n++; const d = document.createElement('div'); d.className = 'src'; d.dataset.i = i;
+    d.innerHTML = demo ? `<label class="fld"><span>Name</span><input class="inp" data-k="name" value="Demo data"></label><label class="fld"><span>Type</span><input class="inp" data-k="type" value="demo" readonly></label><button class="btn ghost sm" data-rm>Remove</button>`
+      : `<label class="fld"><span>Name (shown in the app)</span><input class="inp" data-k="name" placeholder="Website registrations"></label>
+      <label class="fld"><span>Sheet link</span><input class="inp" data-k="url" placeholder="https://docs.google.com/spreadsheets/d/… or https://script.google.com/macros/s/…/exec"></label>
+      <button class="btn ghost sm" data-test>Test link</button>
+      <div class="more"><label class="fld"><span>Tab name (optional)</span><input class="inp" data-k="sheet" placeholder="Form Responses 1"></label><label class="fld"><span>Apps Script token (only for Apps Script links)</span><input class="inp" data-k="token" placeholder="the TOKEN in Code.gs"></label></div>
+      <div class="res"></div><button class="btn ghost sm" data-rm style="justify-self:start">Remove</button>`;
+    srcs.appendChild(d);
+  }
+  const read = d => { const o = {}; d.querySelectorAll('[data-k]').forEach(i => { if (i.value.trim()) o[i.dataset.k] = i.value.trim(); }); return o; };
+  srcs.addEventListener('click', async e => {
+    const d = e.target.closest('.src'); if (!d) return;
+    if (e.target.closest('[data-rm]')) return d.remove();
+    if (e.target.closest('[data-test]')) {
+      const res = d.querySelector('.res'); res.className = 'res'; res.textContent = 'Reading…';
+      try { const t = await PP.Data.fetchSource(Object.assign({ id: 't' }, read(d)), { timeout: 20 }); const ds = PP.Data.build(t, {}); res.className = 'res ok'; res.innerHTML = `Works — ${ds.rows.length} rows, ${ds.cols.length} columns: ${ds.cols.slice(0, 8).map(c => esc(c.name) + ' <small>(' + c.type + ')</small>').join(', ')}${ds.timeCol < 0 ? '<br>No date column found — add a Timestamp column for time charts.' : ''}`; }
+      catch (er) { res.className = 'res bad'; res.textContent = 'Could not read it: ' + er.message + (er.code === 'PRIVATE' || er.code === 'BLOCKED' ? ' Share it as “Anyone with the link · Viewer”, or use the Apps Script link.' : ''); }
+    }
+  });
+  $('#addSrc').onclick = () => addSrc(); $('#demoSrc').onclick = () => addSrc(true); addSrc();
+  const err = m => { const p = $('#accErr'); p.textContent = m; p.hidden = !m; };
+  $('#make').onclick = async () => {
+    err(''); const u = $('#u').value.trim().toLowerCase(), name = $('#n').value.trim(), pb = $('#pb').value, pp = $('#pp').value;
+    if (!/^[a-z0-9._@-]{2,40}$/.test(u)) return err('Username: 2–40 letters, numbers, dots, dashes or @.');
+    if (!pb && !pp) return err('Give at least one password.');
+    if ((pb && pb.length < 6) || (pp && pp.length < 6)) return err('Passwords need at least 6 characters (longer is safer).');
+    if (pb && pb === pp) return err('Basic and premium passwords must be different.');
+    const sources = [...srcs.querySelectorAll('.src')].map(read).filter(s => s.url || s.type === 'demo');
+    if (!sources.length) return err('Add at least one sheet link (or demo data).');
+    const b = $('#make'); b.disabled = true; b.textContent = 'Locking…';
+    const acc = { u };
+    if (pb) acc.b = await Vault.seal({ name: name || u, tier: 'basic', sources }, pb);
+    if (pp) acc.p = await Vault.seal({ name: name || u, tier: 'premium', sources }, pp);
+    b.disabled = false; b.textContent = 'Create account';
+    $('#accPre').textContent = JSON.stringify(acc) + ','; $('#accOut').hidden = false; PP.toast('Account created — copy it into config.js');
+  };
+  $('#makeUp').onclick = async () => { const v = $('#up').value; if (v.length < 8) return PP.toast('Use at least 8 characters'); $('#upPre').textContent = 'PREMIUM_UNLOCK: ' + JSON.stringify(await Vault.makeHash(v)) + ','; $('#upOut').hidden = false; };
+  $('#open').onclick = async () => {
+    const out = $('#oOut'); out.hidden = false;
+    try { const a = JSON.parse($('#oa').value.trim().replace(/,\s*$/, '')); for (const k of ['b', 'p']) { if (!a[k]) continue; try { const x = await Vault.open(a[k], $('#op').value); out.textContent = 'Username: ' + a.u + ' (' + (k === 'p' ? 'premium password' : 'basic password') + ')\n' + JSON.stringify(x, null, 2); return; } catch (e) { } } out.textContent = 'That password does not open this account.'; }
+    catch (e) { out.textContent = 'That is not a valid account line.'; }
+  };
+  document.addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (c) PP.copyText(document.getElementById(c.dataset.copy).textContent); });
+  if (!Vault.ready()) err('Open this page from https:// (GitHub Pages) or localhost — browsers block encryption on plain file pages.');
+})();
+</script>
+</body>
+</html>

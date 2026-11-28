@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pulse Pulse</title>
+  <meta name="description" content="A live, read-only dashboard for everything your website collects in Google Sheets.">
+  <meta name="theme-color" content="#F4F5F7">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pulse Pulse">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+  <script>try{var s=JSON.parse(localStorage.getItem('pp:settings:global')||'{}'),t=s.theme||'auto';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;}catch(e){}</script>
+</head>
+<body>
+  <div id="gate" hidden></div>
+  <div id="app" hidden></div>
+  <noscript><p style="font:16px system-ui;padding:40px">Please turn on JavaScript to use this dashboard.</p></noscript>
+  <script src="config.js" defer></script>
+  <script src="js/vault.js" defer></script>
+  <script src="js/util.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/table.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
